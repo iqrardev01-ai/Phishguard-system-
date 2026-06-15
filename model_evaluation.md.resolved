@@ -1,0 +1,57 @@
+# PhishGuard — Model Evaluation Report
+
+## Final Metrics Summary
+
+| Metric | Score |
+|--------|-------|
+| **Accuracy** | **85.54%** |
+| **Precision** | **85.07%** |
+| **Recall (Sensitivity)** | **86.21%** |
+| **F1-Score** | **85.64%** |
+| **Specificity** | **84.87%** |
+| **ROC-AUC** | **0.9475** |
+
+### Confusion Matrix Breakdown
+
+| | Predicted Legit | Predicted Phishing |
+|--|--|--|
+| **Actual Legit** | ✅ TN = 16,974 | ❌ FP = 3,026 |
+| **Actual Phishing** | ❌ FN = 2,757 | ✅ TP = 17,243 |
+
+---
+
+## Dataset Used for Training
+
+| Property | Value |
+|----------|-------|
+| Training samples | 160,000 (80k legit + 80k phishing) |
+| Test samples | 40,000 (20k legit + 20k phishing) |
+| Sources | PhishTank + Kaggle + Tranco |
+| Algorithm | RandomForest — 750 trees, depth=24 |
+| Technique | Hard Negative Mining (stage 2) |
+| Model size | 760.7 MB |
+
+---
+
+## Charts
+
+### 1. KPI Dashboard
+![KPI Dashboard](C:\Users\UR SOFT\.gemini\antigravity\brain\b1abd63a-305e-490b-9018-84c1dfbbaa8d\01_kpi_dashboard.png)
+
+### 2. Confusion Matrix
+![Confusion Matrix](C:\Users\UR SOFT\.gemini\antigravity\brain\b1abd63a-305e-490b-9018-84c1dfbbaa8d\02_confusion_matrix.png)
+
+### 3. ROC Curve (AUC = 0.9475)
+![ROC Curve](C:\Users\UR SOFT\.gemini\antigravity\brain\b1abd63a-305e-490b-9018-84c1dfbbaa8d\03_roc_curve.png)
+
+### 4. Precision-Recall Curve
+![Precision-Recall](C:\Users\UR SOFT\.gemini\antigravity\brain\b1abd63a-305e-490b-9018-84c1dfbbaa8d\04_precision_recall.png)
+
+### 5. Feature Importance
+![Feature Importance](C:\Users\UR SOFT\.gemini\antigravity\brain\b1abd63a-305e-490b-9018-84c1dfbbaa8d\05_feature_importance.png)
+
+### 6. Score Distribution
+![Score Distribution](C:\Users\UR SOFT\.gemini\antigravity\brain\b1abd63a-305e-490b-9018-84c1dfbbaa8d\06_score_distribution.png)
+
+### 7. Dataset Composition
+![Dataset Composition](C:\Users\UR SOFT\.gemini\antigravity\brain\b1abd63a-305e-490b-9018-84c1dfbbaa8d\07_dataset_composition.png)

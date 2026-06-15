@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Λ S H U I Q R Λ — DarkNet Shield</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+
+    <header class="dns-header">
+      <div class="dns-logo">
+        <span class="logo-mark">Λ</span>
+        <div class="logo-text">
+          <div class="title">Λ S H U I Q R Λ — DarkNet Shield</div>
+          <div class="subtitle">AI Threat Killer • Anti-Phishing Firewall v4.3</div>
+        </div>
+      </div>
+      <div class="badge">ULTRA</div>
+    </header>
+
+    <section class="dns-status">
+      <div class="status-top">
+        <div class="status-label">Current Tab</div>
+        <div id="status-pill" class="status-pill status-pill--idle">
+          <span id="status-text">Idle</span>
+        </div>
+      </div>
+
+      <div id="url-text" class="url-text">No scan yet.</div>
+
+      <div class="status-meta">
+        <span id="verdict-text">Verdict: —</span>
+        <span id="score-text">Score: —</span>
+      </div>
+
+      <div id="reason-text" class="reason-text">Reason: —</div>
+    </section>
+
+    <section class="dns-controls">
+      <button id="scan-btn" class="btn btn-primary">
+        SCAN NOW — KILL PHISHING
+      </button>
+
+      <label class="toggle">
+        <input type="checkbox" id="protection-toggle" />
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Real-time Shield (ON/OFF)</span>
+      </label>
+    </section>
+
+    <section class="dns-panel">
+      <div class="panel-title">Cross-Domain Threat Monitor</div>
+      <p class="panel-text">Live behavior insights from redirects, network calls, and form targets.</p>
+      <div class="cd-grid">
+        <div class="cd-tile">
+          <div class="cd-label">Events</div>
+          <div id="cd-total-events" class="cd-value">0</div>
+        </div>
+        <div class="cd-tile">
+          <div class="cd-label">Suspicious</div>
+          <div id="cd-suspicious-events" class="cd-value warn">0</div>
+        </div>
+        <div class="cd-tile">
+          <div class="cd-label">Blocked</div>
+          <div id="cd-blocked-attempts" class="cd-value danger">0</div>
+        </div>
+        <div class="cd-tile">
+          <div class="cd-label">Max Redirect Chain</div>
+          <div id="cd-max-chain" class="cd-value">0</div>
+        </div>
+      </div>
+      <div id="cd-last-blocked" class="panel-link">Last blocked URL: —</div>
+    </section>
+
+    <footer class="dns-footer">
+      <span>v4.3 • Chrome-Store Ready</span>
+      <span>Killer Mode</span>
+    </footer>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

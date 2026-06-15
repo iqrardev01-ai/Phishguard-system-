@@ -1,0 +1,340 @@
+/* ===========================
+   DarkNet Shield – Popup UI v4.3
+   CLEAN + SCANLINE + HACKER BACKGROUND
+   =========================== */
+
+/* Remove default background so our hacker image shows */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, sans-serif;
+  color: #e5e7eb;
+  width: 360px;
+  min-height: 420px;
+  background: transparent !important;
+}
+
+/* MAIN WRAPPER */
+#app {
+  position: relative;
+  padding: 14px;
+  overflow: hidden;
+
+  /* Hacker image + dark overlay */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.78), rgba(0,0,0,0.9)),
+    url("../assets/hacker-pattern.png") center/cover no-repeat !important;
+
+  filter: contrast(1.15) brightness(0.92);
+}
+
+/* Animated red scanlines */
+#app::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 0, 0, 0.14) 0px,
+    rgba(255, 0, 0, 0.14) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  animation: dns-scanlines 4s linear infinite;
+  z-index: 3;
+}
+
+@keyframes dns-scanlines {
+  from { transform: translateY(0); }
+  to   { transform: translateY(6px); }
+}
+
+/* ===========================
+   HEADER
+   =========================== */
+.dns-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 10;
+}
+
+.dns-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 197, 94, 0.8);
+  color: #22c55e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.7);
+}
+
+.logo-text .title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.logo-text .subtitle {
+  font-size: 11px;
+  color: #67e8f9;
+}
+
+.badge {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 3px 8px;
+  font-size: 10px;
+  color: #c4b5fd;
+  text-transform: uppercase;
+}
+
+/* ===========================
+   STATUS CARD
+   =========================== */
+.dns-status {
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(2, 8, 23, 0.85);
+  border: 1px solid #1e293b;
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.35);
+  position: relative;
+  z-index: 10;
+}
+
+.status-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-label {
+  font-size: 11px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.status-pill {
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.status-pill--idle {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+.status-pill--safe {
+  background: rgba(16, 185, 129, 0.3);
+  color: #bbf7d0;
+}
+
+.status-pill--suspicious {
+  background: rgba(234, 179, 8, 0.35);
+  color: #facc15;
+}
+
+.status-pill--phishing {
+  background: rgba(239, 68, 68, 0.4);
+  color: #fecaca;
+}
+
+.url-text {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #e5e7eb;
+  word-break: break-all;
+}
+
+.status-meta {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #9ca3af;
+  display: flex;
+  justify-content: space-between;
+}
+
+.reason-text {
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+/* ===========================
+   BUTTONS & CONTROLS
+   =========================== */
+.dns-controls {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  z-index: 10;
+}
+
+.btn {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: 0.15s;
+}
+
+.btn-primary {
+  background: rgba(34, 197, 94, 0.25);
+  border: 1px solid rgba(34, 197, 94, 0.8);
+  color: #bbf7d0;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.5);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(34, 197, 94, 0.8);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.toggle input {
+  display: none;
+}
+
+.toggle-slider {
+  width: 32px;
+  height: 18px;
+  border-radius: 999px;
+  background: #475569;
+  position: relative;
+  transition: 0.2s;
+}
+
+.toggle-slider::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #f9fafb;
+  top: 2px;
+  left: 2px;
+  transition: 0.2s;
+}
+
+.toggle input:checked + .toggle-slider {
+  background: #22c55e;
+}
+
+.toggle input:checked + .toggle-slider::after {
+  transform: translateX(14px);
+}
+
+/* ===========================
+   MONETIZATION PANEL
+   =========================== */
+.dns-panel {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: radial-gradient(circle at top right, #1d283a, #020617);
+  border: 1px solid rgba(59, 130, 246, 0.7);
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.5);
+  position: relative;
+  z-index: 10;
+}
+
+.panel-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.panel-text {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #e5e7eb;
+}
+
+.panel-link {
+  margin-top: 4px;
+  display: inline-block;
+  font-size: 11px;
+  color: #bfdbfe;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.panel-link:hover {
+  text-decoration: underline;
+}
+
+.cd-grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.cd-tile {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+  padding: 6px 8px;
+  background: rgba(2, 6, 23, 0.6);
+}
+
+.cd-label {
+  font-size: 10px;
+  color: #93c5fd;
+}
+
+.cd-value {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.cd-value.warn {
+  color: #facc15;
+}
+
+.cd-value.danger {
+  color: #fca5a5;
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+.dns-footer {
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 1px solid #1f2937;
+  font-size: 10px;
+  color: #6b7280;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+}
+

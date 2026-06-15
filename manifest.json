@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Λ S H U I Q R Λ — DarkNet Shield",
+  "version": "4.3",
+  "description": "AI Threat Killer • Anti-Phishing Firewall v4.3. Ultra-premium DarkNet Shield browser protection.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "tabs",
+    "scripting",
+    "activeTab",
+    "storage",
+    "webNavigation",
+    "webRequest"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentScript.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "block/*.html",
+        "block/*.css",
+        "block/*.js",
+        "assets/*.png",
+        "assets/*.jpg",
+        "assets/*.jpeg",
+        "assets/*.mp3",
+        "assets/*.wav"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
